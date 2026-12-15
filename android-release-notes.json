@@ -1,0 +1,6 @@
+{
+  "notes": {
+    "en-US": "- Your leave balance includes carried-over days and manual adjustments. PDFs show leave taken in the selected period and your current balance.\n- We fixed tax calculations across multiple brackets and updated severance pay caps. Notice pay uses your employment dates and the tax rates for the year you left."
+  },
+  "version": "26.12.2"
+}

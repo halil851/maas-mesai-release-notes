@@ -34,8 +34,8 @@ def parse(page, package=PACKAGE):
     return version, html.unescape(re.sub(r"<[^>]+>", "", body)).strip()[:2000]
 
 
-def fetch(country):
-    url = f"https://play.google.com/store/apps/details?id={PACKAGE}&hl=en&gl={country}"
+def fetch(country, language):
+    url = f"https://play.google.com/store/apps/details?id={PACKAGE}&hl={language}&gl={country}"
     with urllib.request.urlopen(url, timeout=20) as response:
         return parse(response.read().decode("utf-8"))
 
@@ -43,27 +43,31 @@ def fetch(country):
 def sync():
     previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     versions = {}
-    for country in ("US", "GB", "TR"):
-        try:
-            version, body = fetch(country)
-        except Exception as exc:
-            print(country, "lookup failed", exc)
-            continue
-        print(country, version, len(body), "characters")
-        # Regional caches can serve different releases. Keep the first nonempty
-        # English notes per version, then pick the newest version across regions.
-        if not versions.get(version):
-            versions[version] = body
+    regions = {"tr-TR": ("TR", "US", "GB"), "en-US": ("US", "GB", "TR")}
+    for locale, countries in regions.items():
+        for country in countries:
+            try:
+                version, body = fetch(country, locale.split("-")[0])
+            except Exception as exc:
+                print(locale, country, "lookup failed", exc)
+                continue
+            print(locale, country, version, len(body), "characters")
+            # Prefer the local storefront, but never mix releases across caches.
+            notes = versions.setdefault(version, {})
+            if body:
+                notes.setdefault(locale, body)
     if not versions:
         raise RuntimeError("No valid Play responses")
     key = lambda v: tuple(map(int, v.split(".")))
     latest = max(versions, key=key)
     if previous and key(previous["version"]) > key(latest):
         return
-    body = versions[latest]
-    if not body and previous.get("version") == latest:
-        body = previous["notes"].get("en-US", "")
-    result = {"version": latest, "notes": {"en-US": body} if body else {}}
+    notes = versions[latest]
+    if previous.get("version") == latest:
+        for locale in regions:
+            if previous["notes"].get(locale):
+                notes.setdefault(locale, previous["notes"][locale])
+    result = {"version": latest, "notes": notes}
     OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     # A monthly record makes prolonged gaps in successful checks visible.
     month = datetime.now(timezone.utc).strftime("%Y-%m")

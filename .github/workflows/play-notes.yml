@@ -1,0 +1,28 @@
+name: Sync Android release notes
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */3 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/scripts/play_notes.py', '.github/workflows/play-notes.yml']
+permissions:
+  contents: write
+concurrency: play-notes
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 .github/scripts/play_notes.py
+      - name: Publish changed notes
+        run: |
+          git add android-release-notes.json .github/play-check.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync Google Play release notes"
+          git push origin HEAD:main

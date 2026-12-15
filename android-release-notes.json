@@ -1,6 +1,7 @@
 {
   "notes": {
-    "en-US": "- Your leave balance includes carried-over days and manual adjustments. PDFs show leave taken in the selected period and your current balance.\n- We fixed tax calculations across multiple brackets and updated severance pay caps. Notice pay uses your employment dates and the tax rates for the year you left."
+    "en-US": "- Your leave balance includes carried-over days and manual adjustments. PDFs show leave taken in the selected period and your current balance.\n- We fixed tax calculations across multiple brackets and updated severance pay caps. Notice pay uses your employment dates and the tax rates for the year you left.",
+    "tr-TR": "- BES ekranını yeniledik. Yüzde veya sabit tutarlı kesintiyi önizleyip tek aya ya da tüm yıla uygulayabilirsiniz.\n- İzin bakiyesine devreden günler ve elle yapılan düzeltmeler dahil. PDF’de dönem içi kullanımı ve güncel bakiyeyi görebilirsiniz.\n- Vergi dilimi hesabını düzelttik, kıdem tazminatı tavanlarını ve ihbar tazminatı hesabını güncelledik."
   },
   "version": "26.12.2"
 }

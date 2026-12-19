@@ -1,7 +1,7 @@
 {
   "notes": {
-    "en-US": "- Your leave balance includes carried-over days and manual adjustments. PDFs show leave taken in the selected period and your current balance.\n- We fixed tax calculations across multiple brackets and updated severance pay caps. Notice pay uses your employment dates and the tax rates for the year you left.",
-    "tr-TR": "- BES ekranını yeniledik. Yüzde veya sabit tutarlı kesintiyi önizleyip tek aya ya da tüm yıla uygulayabilirsiniz.\n- İzin bakiyesine devreden günler ve elle yapılan düzeltmeler dahil. PDF’de dönem içi kullanımı ve güncel bakiyeyi görebilirsiniz.\n- Vergi dilimi hesabını düzelttik, kıdem tazminatı tavanlarını ve ihbar tazminatı hesabını güncelledik."
+    "en-US": "• Added salary and overtime home screen widgets.\n• Improved night shift pay calculations and calendar views.\n• Added previews for overtime pay and unpaid leave deductions.\n• Added announcements, surveys, and a Support Center.\n• Various improvements and bug fixes.",
+    "tr-TR": "• Ana ekran için araç takımları(widgets) eklendi.\n• Gece mesaisi ücretlendirmesi ve takvim görünümü geliştirildi.\n• Mesai ücreti ve ücretsiz izin kesintisi önizlemesi eklendi.\n• Duyurular, anketler ve Destek Merkezi eklendi.\n• Çeşitli iyileştirmeler ve hata düzeltmeleri yapıldı."
   },
-  "version": "26.12.2"
+  "version": "26.12.3"
 }
